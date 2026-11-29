@@ -161,11 +161,12 @@ ships only the installer and ZIPs.
 The listing (description, features, what's new, search terms) is
 kept in all eleven languages in
 [`tools/store/make_listing_csv.py`](../tools/store/make_listing_csv.py).
-It turns a Partner Center **Export listings** CSV into the
-`tools/store/import/` folder for **Import listings → Upload folder**: the
-CSV, the IDs kept from the export, and the screenshot files.
-Image cells must name the path with the root folder
-(`import/dashboard-de.png`); a bare file name makes the whole import fail.
+It turns a Partner Center **Export listings** CSV into one folder per language
+under `tools/store/import/`. Each folder contains a CSV, the IDs kept from the
+export, and only that language's screenshot files. Upload one language folder
+at a time with **Import listings → Upload folder**. Image cells must name the
+path with the package folder (`de-de/dashboard-de.png`); a bare file name
+makes the import fail.
 The export itself is gitignored: its name carries the submission id and it
 changes every submission.
 
@@ -175,23 +176,22 @@ script has three modes:
 
 | Run | Text fields | Screenshots |
 |-----|-------------|-------------|
-| `make_listing_csv.py <export>.csv` | Rewritten from the script | Only slots that hold no image yet; a URL in the export stays |
-| `make_listing_csv.py <export>.csv --replace-screenshots` | Rewritten from the script | Every slot replaced |
-| `make_listing_csv.py <export>.csv --screenshots-only` | Left as exported, except the screenshot captions | Every slot replaced |
+| `make_listing_csv.py <export>.csv` | All languages rewritten from the script | Only selected language's slots that hold no image yet; a URL in the export stays |
+| `make_listing_csv.py <export>.csv --replace-screenshots` | All languages rewritten from the script | Every slot for the selected language replaced |
+| `make_listing_csv.py <export>.csv --screenshots-only` | Left as exported, except localized screenshot captions | Every slot for the selected language replaced |
 
 Use `--replace-screenshots` for a release that changed the screenshots, and
 `--screenshots-only` to change the images between releases without touching
-the text. Add `--languages <code> ...` (Partner Center codes, e.g.
-`--languages de-de ja`) to send the screenshot files of those languages only:
-Partner Center can answer a large burst of image uploads with 403 and then
-block the session with an "Access Denied" page. The other languages' image
-cells are left empty, which changes nothing there, so repeat the run and the
-upload per batch from the same export. Text is written for every language in
-each batch. Partner Center
-keeps an image whose cell is emptied, so a slot can only be replaced, not
-cleared, by an import. A poster's caption is its headline; the dashboard
-caption is `DashboardCaption` in the script. The script checks the Partner
-Center length limits first and writes nothing when one is exceeded.
+the text. Use `--language <code>` (for example `--language de-de`) to generate
+one locale, or `--languages <code> ...` (for example `--languages de-de ja`)
+to generate a selected set. With no selector, the script generates all eleven
+language folders. Each CSV refreshes text for every language, while its image
+cells include only the selected locale. This keeps uploads small without
+reverting other language text when folders are uploaded one at a time.
+Partner Center keeps an image whose cell is emptied, so a slot can be replaced
+but not cleared by an import. A poster's caption is its headline; the
+dashboard caption is `DashboardCaption` in the script. The script checks the
+Partner Center length limits first and writes nothing when one is exceeded.
 
 [`tools/store/capture-dashboard.ps1`](../tools/store/capture-dashboard.ps1)
 produces the dashboard captures from a debug build at the Store's 1366×768

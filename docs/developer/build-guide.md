@@ -94,12 +94,15 @@ screenshot script uses it.
 The build stages a native messaging host and unpacked extension packages under
 `bin\browser-extensions`. In a debug build, **Open development extension**
 registers the native host for the current Windows user and opens the package
-folder for any supported browser.
+folder for any supported browser. The copied extension is stored under
+`%ProgramData%\MediaFlyouts\browser-extensions`; the installer grants users
+write access to this folder.
 
 In release builds, when no Chromium store listing is configured, **Install
 browser extension** registers the native host, opens the browser's extensions
 page, and opens the bundled Chromium package folder. Enable Developer mode,
-select **Load unpacked**, and choose that folder. This is a manual installation;
+select **Load unpacked**, and choose the copied folder in
+`%ProgramData%\MediaFlyouts\browser-extensions\chromium`. This is a manual installation;
 Chrome does not permit ordinary apps to silently install unpacked extensions.
 Keep the app in the same folder so the browser can find the extension and
 native host.

@@ -40,11 +40,13 @@ is processed locally and is not sent to the developer.
   installer version removes it.
 - **Browser integration** — when you choose to set it up, a native-host
   manifest is saved in the app's local data folder and its path is registered
-  under your Windows user account for the chosen browser. For Chrome, Edge and
-  Brave, the app also attempts to register the extension ID and official store
-  update URL in that browser's system-wide external-install registry key. If
-  Windows denies access, the app opens the store page for a normal install.
-  These entries contain no browsing data.
+  under your Windows user account for the chosen browser. For manual Chromium
+  setup, the extension files are copied to
+  `%ProgramData%\MediaFlyouts\browser-extensions`. For Chrome, Edge and Brave,
+  the app also attempts to register the extension ID and official store update
+  URL in that browser's system-wide external-install registry key. If Windows
+  denies access, the app opens the store page for a normal install. These
+  entries contain no browsing data.
 - **Pro entitlement cache** (Store version) — a small file
   (`Entitlement.dat`, next to the settings file) remembers the last answer the
   Store gave: your tier (free, trial or Pro), the trial end date and the last

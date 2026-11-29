@@ -1,5 +1,28 @@
 # MediaFlyouts Release Notes
 
+## Version 2.3.0 — Clearer updates and easier extension setup (November 2026)
+
+MediaFlyouts 2.3.0 shows the new version's release notes in the update dialog
+and improves browser-extension setup for accounts that cannot access the
+app-data folder.
+
+### Updates
+
+- The update dialog fetches and displays the new version's release notes, so
+  you can review what's changed before installing it.
+
+### Browser extension setup
+
+- Extension files now use the shared ProgramData folder. This lets setup work
+  on corporate accounts where the app-data folder is not reachable.
+
+### Downloads
+
+See the [Releases page](https://github.com/lalitmeena04/MediaFlyouts-Releases/releases):
+`MediaFlyouts-2.3.0-setup.exe`, `MediaFlyouts-2.3.0-win64.zip`, and the
+unsigned Store package `MediaFlyouts-2.3.0.msix`. Install the signed MSIX from
+the Microsoft Store.
+
 ## Version 2.2.0 — Common flyout display and more control (November 2026)
 
 MediaFlyouts 2.2.0 adds a common display choice for every flyout and a

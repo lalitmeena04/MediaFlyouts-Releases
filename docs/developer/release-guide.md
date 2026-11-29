@@ -12,8 +12,8 @@ A release has four phases:
 1. **Merge** — merge every pull request that belongs in the release into
    `main`. The release is always prepared on `main`, never on a feature or
    `dev` branch.
-2. **Prepare** — on `main`, bump the version and write the notes. Commit
-   directly to `main`.
+2. **Prepare** — on `main`, bump the version, write the notes, and update the
+   localized Store listing files. Commit them together directly to `main`.
 3. **Tag** — push a `vX.Y.Z` tag on that commit. CI builds and publishes.
 4. **Verify** — check both GitHub Releases and upload the MSIX to the Store.
 
@@ -46,9 +46,9 @@ section of [`CHANGELOG.md`](../../CHANGELOG.md) and decide:
 The version must be plain `MAJOR.MINOR.PATCH`. The release workflow rejects
 tags with any suffix.
 
-## 2. Update the version files
+## 2. Update the version and listing files
 
-Every file below carries the version. Update all of them in one commit.
+Update all version-bearing files and the Store listing files in one commit.
 
 | File | What to change |
 |------|----------------|
@@ -59,6 +59,8 @@ Every file below carries the version. Update all of them in one commit.
 | [`docs/RELEASE_NOTES.md`](../RELEASE_NOTES.md) | Add a `## Version 1.6.0 — <title> (<Month Year>)` section at the top. See [Write the release notes](#3-write-the-release-notes). |
 | [`README.md`](../../README.md) | The status line: `` > **Status:** stable — `v1.6.0`. `` |
 | [`docs/README.md`](../README.md) | The Release Notes bullet: `version history (v1.6.0)`. |
+| [`tools/store/make_listing_csv.py`](../../tools/store/make_listing_csv.py) | Update the localized listing text for this release. At minimum, update `ReleaseNotes` in all eleven languages to match the release notes. |
+| [`tools/store/import/`](../../tools/store/import/) | Regenerate and commit the Partner Center import package for this release. |
 
 Find anything missed with:
 
@@ -74,6 +76,41 @@ Files that do **not** need a manual edit:
 - `packaging/MediaFlyouts.iss` reads `VERSION.txt` at compile time.
 - `CMakeLists.txt` reads `VERSION.txt` and injects `MEDIAFLYOUTS_VERSION`.
 - `tools/stage-msix.ps1` stamps the MSIX version from the workflow input.
+
+### Update Store listing files
+
+Prepare the localized listing and its import package before committing the
+release:
+
+1. Export the current app listing from Partner Center (**Store listings →
+   Export listings**). Keep the export outside the repository; it is generator
+   input, not a release file.
+2. Update `ReleaseNotes` in all eleven language entries in
+   [`tools/store/make_listing_csv.py`](../../tools/store/make_listing_csv.py).
+   Keep each translation aligned with the release highlights and within
+   Partner Center's 1500-character limit. Update titles, descriptions, or
+   feature bullets if the release makes the existing listing inaccurate.
+3. If the UI or screenshots changed, refresh the dashboard and showcase
+   screenshots first:
+
+   ```powershell
+   .\tools\store\capture-dashboard.ps1
+   .\tools\store\make-screenshots.ps1
+   ```
+
+   Then use `--replace-screenshots` so the import replaces current images.
+   Otherwise, run the generator normally:
+
+   ```powershell
+   python tools\store\make_listing_csv.py <export>.csv
+   # For changed screenshots:
+   python tools\store\make_listing_csv.py <export>.csv --replace-screenshots
+   ```
+
+4. Review the generated language folders under `tools/store/import/` and
+   commit them with the version and release-note changes. Upload each language
+   folder separately in Partner Center to keep each import small. These
+   checked-in packages are the fallback for the Partner Center listing.
 
 ## 3. Write the release notes
 
@@ -196,22 +233,13 @@ Then do by hand:
    [`packaging/README.md`](../../packaging/README.md#microsoft-store-submission).
    Paste `WHATS_NEW.md` (without the `Version` line if you prefer) into
    **What's new in this version**.
-5. Update the Store listing in every language: edit the text dicts in
-   [`tools/store/make_listing_csv.py`](../../tools/store/make_listing_csv.py)
-   (at least `ReleaseNotes`, matching `WHATS_NEW.md`), export the current
-   listing from Partner Center (**Store listings → Export listings**), run
-   `python tools\store\make_listing_csv.py <export>.csv`, and upload the
-   generated `tools\store\import` folder (**Import listings → Upload
-   folder**, select the folder itself). The folder holds the CSV plus the
-   screenshots for slots that have no image yet; image cells carry
-   the path with the root folder name (`import/dashboard-de.png`), which
-   Partner Center requires. When the UI changed, retake the screenshots
-   first: `.\tools\store\capture-dashboard.ps1` (debug build, stops any
-   running MediaFlyouts) and `.\tools\store\make-screenshots.ps1`, then add
-   `--replace-screenshots` to the script run so every slot is replaced. See
+5. Upload each prepared language listing from its folder under
+   `tools/store/import/` (**Import listings → Upload folder**, select one
+   language folder at a time). Each folder contains its CSV and only that
+   language's screenshot assets; image cells use paths rooted at that language
+   folder, as Partner Center requires. The localized listing source and
+   generated folders should already be committed during release preparation. See
    [`packaging/README.md`](../../packaging/README.md#store-listing-text-and-screenshots).
-   Commit the regenerated folder; it is the fallback
-   if Partner Center loses the listing.
 
 ## 7. Pro add-on, cutover and donations
 

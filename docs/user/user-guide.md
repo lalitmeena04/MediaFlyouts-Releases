@@ -71,9 +71,11 @@ for you.
 4. Click **Load unpacked**.
 5. In the folder picker, select the `chromium` folder that MediaFlyouts opened.
    Select the folder itself, not `manifest.json`.
-   MediaFlyouts copies the extension into a writable App Data folder first.
-   This works for Microsoft Store installations because WindowsApps is not
-   directly usable for manual extension setup.
+   MediaFlyouts copies the extension into
+   `%ProgramData%\MediaFlyouts\browser-extensions` first.
+   This keeps the extension outside the app's package data folder. The installer
+   grants users access; on managed PCs, an administrator may need to grant access
+   to this folder.
 6. Confirm any browser warning and check that **MediaFlyouts Browser
    Integration** appears enabled in the extensions list.
 

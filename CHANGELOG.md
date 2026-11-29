@@ -5,6 +5,23 @@ All notable changes to MediaFlyouts are documented here. This project follows
 
 ## [Unreleased]
 
+## [2.3.0] — 2026-11-29
+
+MediaFlyouts 2.3.0 adds release notes to the update dialog and improves
+browser-extension setup for corporate accounts.
+
+### Added
+
+- **Release notes in the update dialog.** The update prompt fetches the new
+  version's notes and displays them before installation.
+
+### Changed
+
+- **Browser extension storage.** Extension files now use the shared ProgramData
+  folder so setup works on accounts that cannot reach the app-data folder.
+- **Store listing imports.** The listing generator now creates a separate
+  package for each language, keeping each screenshot upload small.
+
 ## [2.2.0] — 2026-11-21
 
 MediaFlyouts adds a common monitor choice for all flyouts, a shortcut center,
@@ -640,6 +657,7 @@ written from scratch in Qt 6 / C++ / QML.
 [1.4.1]: https://github.com/lalitmeena04/MediaFlyouts-Releases/releases/tag/v1.4.1
 [1.4.2]: https://github.com/lalitmeena04/MediaFlyouts-Releases/releases/tag/v1.4.2
 [1.5.0]: https://github.com/lalitmeena04/MediaFlyouts-Releases/releases/tag/v1.5.0
+[2.3.0]: https://github.com/lalitmeena04/MediaFlyouts-Releases/releases/tag/v2.3.0
 [2.2.0]: https://github.com/lalitmeena04/MediaFlyouts-Releases/releases/tag/v2.2.0
 [2.1.0]: https://github.com/lalitmeena04/MediaFlyouts-Releases/releases/tag/v2.1.0
 [2.0.0]: https://github.com/lalitmeena04/MediaFlyouts-Releases/releases/tag/v2.0.0
