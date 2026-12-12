@@ -47,10 +47,20 @@ when no tabs are audible, matches the selected media title. It keeps the icon
 while that media is paused. When the source cannot be identified, the usual
 placeholder remains.
 
+Browsers do not tell Windows about playback that is muted, in the player or
+through a muted tab, so MediaFlyouts cannot see it on its own. With the browser
+extension installed, muted playback in a web page shows up anyway, with its
+title, artist and cover. Play/pause and the seekbar work on it. Next and
+previous work on sites that offer them to media keys, such as YouTube Music.
+If another player is open as well, the muted playback is one more source in
+the source switcher; it is shown by itself when nothing else is playing. Once
+you unmute it, the browser's normal media session takes over.
+
 ## Install the browser extension
 
 The browser extension is optional. It connects your browser to MediaFlyouts so
-the app can show a website icon when browser media has no album art. Keep
+the app can show a website icon when browser media has no album art, and show
+and control playback that is muted in the browser. Keep
 MediaFlyouts installed; the app includes the extension and the native messaging
 host it needs. Open the full user guide from **About → User guide**. For the
 short browser setup instructions, use **How to install** beside the browser
@@ -92,7 +102,9 @@ browser you use.
 To check that it works, play media in a browser tab and enable the taskbar
 widget. When the browser media session matches the tab, its website icon can be
 used if album art is unavailable. The extension also lets **Pause all** pause
-audio and video in audible browser tabs.
+audio and video in audible browser tabs. To check muted playback, mute the
+player on a music site and start a song: it appears in the widget within a
+moment.
 
 ### Firefox
 
@@ -113,8 +125,11 @@ Toggling Caps / Num / Scroll / Insert shows a brief indicator. Enable or disable
 each key, the duration, and the bold style in Settings.
 
 ### Now Playing
-When a track auto-advances, a compact flyout shows what started playing. Choose
-the **card** or **compact pill** style in Settings.
+When a track auto-advances, the media flyout switches to **Now Playing** in your
+chosen **card** or **compact pill** style. Play, pause or manually skip to switch
+the same window back to controls. Under **Media Flyout**, you can turn off either
+trigger or opt in to showing controls after a detected seek. Seeking is silent
+by default. **Always display** keeps the controls visible across track changes.
 
 ## Taskbar widget
 

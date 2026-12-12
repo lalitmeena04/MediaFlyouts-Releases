@@ -125,6 +125,26 @@ that do not match the Windows media session leave the normal placeholder in
 place. Installed Chromium web apps are supported only when they expose a
 matching browser session and tab.
 
+Browsers publish no system media session for muted playback (muted element,
+zero volume, or muted tab), so the extension reports it instead. Two content
+scripts run in every http/https frame at `document_start`. `media-probe.js`
+(isolated world) listens for media element events and reports the playing
+element's state and the page's `navigator.mediaSession` metadata to the
+background script. `media-hooks.js` (page world) records the handlers the page
+passes to `mediaSession.setActionHandler`, because they cannot be read back.
+The background script keeps one silent source and adds it to the artwork
+message as a `media` object: `playing`, `title`, `artist`, `album`,
+`position`, `duration`, `rate`, `sampledAt`, `canNext`, `canPrevious` (sent
+for information; the app does not use them yet) and `art` (cover scaled to 256 px,
+JPEG, base64). A message without `media` means there is none. App versions
+before this feature ignore the field; the cover is left out when the message
+would pass their 128 KiB limit. The app answers with
+`{"command":"media","action":"play|pause|next|previous|seek","position":s}`,
+which the extension forwards to the reporting frame. Next and previous call
+the recorded page handlers; play, pause and seek act on the element. Media
+elements that are not in the document are not detected. The page-world script
+needs Firefox 128 or later.
+
 When MediaFlyouts sends a **Pause all** command over the same connection, the
 extension finds all audible tabs and runs `pause()` on their audio and video
 elements concurrently. This uses the extension's `scripting` permission and

@@ -43,7 +43,8 @@ Qt objects that wire the model to Windows and to QML:
 - **FlyoutPlacement** — screen placement from settings.
 - **SingleInstance** — single-instance guard (surfaces the dashboard on relaunch
   only when the tray icon is hidden).
-- **UpdateChecker** — GitHub releases update check.
+- **UpdateChecker** — GitHub release checks; Store installs first verify that
+  the matching package update is available in Microsoft Store.
 - **EntitlementController** — the Pro paywall as seen by QML (`entitlement`);
   resolves the tier from install kind, Store answer and cache, drives purchases
   through the `StoreGateway` interface.

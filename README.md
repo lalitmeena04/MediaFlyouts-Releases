@@ -6,7 +6,7 @@ lock-key, now-playing, peripheral-battery and charger flyouts, a per-app volume
 mixer, and a taskbar widget stack with a now-playing readout, battery rings and
 a live audio visualizer.
 
-> **Status:** stable — `v2.3.0`. Windows 10/11 (x64).
+> **Status:** stable — `v2.4.0`. Windows 10/11 (x64).
 
 ## Highlights
 
@@ -15,7 +15,7 @@ a live audio visualizer.
 - **Volume flyout** that replaces the native OSD, follows the default output
   device, and expands into an optional **per-app mixer** with real app icons.
 - **Lock-keys flyout** for Caps / Num / Scroll / Insert.
-- **Now Playing** flyout on track change, in a card or compact-pill style.
+- **Now Playing** card or compact pill on automatic track changes, switching to media controls in the same window.
 - **Taskbar widgets** — a now-playing widget with transport controls, a
   "Pause all" button and a multi-style **audio visualizer** (bars, radial,
   waveform, beat-driven particles), plus a **peripheral battery widget**; side
@@ -29,8 +29,7 @@ a live audio visualizer.
   for unavailable Windows subsystems, settings **backup/restore**, a first-run
   **onboarding** wizard, launch on startup and an **update checker**.
 
-See [docs/FEATURES.md](docs/FEATURES.md) for the full list, and
-[CHANGELOG.md](CHANGELOG.md) for release notes.
+See [docs/FEATURES.md](docs/FEATURES.md) for the full list.
 
 ## Documentation
 

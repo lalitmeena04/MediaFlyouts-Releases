@@ -12,10 +12,15 @@ properties and QML binds to their properties/signals.
 ## Flyouts
 
 - **MediaFlyout.qml** — album art, title/artist, transport controls and the
-  draggable seekbar.
+  draggable seekbar. Also hosts the Now Playing view. One `morph` value
+  (0 = Now Playing, 1 = controls) drives the switch: the card reshapes, the
+  cover glides between the two art slots, and the text and control rows fade
+  through in sequence. The window takes both sizes for the transition and the
+  card animates inside it, pinned to the flyout's screen edge.
 - **VolumeFlyout.qml** — master volume slider + the expandable per-app mixer.
 - **LockKeysFlyout.qml** — Caps/Num/Scroll/Insert indicators.
-- **NowPlayingFlyout.qml** — the "Now Playing" flyout (card or pill).
+- **NowPlayingFlyout.qml** — the card or pill content inside the media flyout.
+  It leaves a slot free for the cover, which the media flyout draws.
 - **PeripheralFlyout.qml** + **PeripheralCard.qml** — peripheral connect /
   disconnect / low-battery events, several devices side by side in one window,
   including wired devices.
@@ -78,7 +83,9 @@ properties and QML binds to their properties/signals.
   fundraiser and that donations unlock nothing.
 - **FlyoutBase.qml** — shared frameless flyout window chrome, positioning,
   animations and auto-hide methods (`present()`, `hideFlyout()`,
-  `stopAutoHide()`, `restartAutoHide()`, `afterHide()`).
+  `stopAutoHide()`, `restartAutoHide()`, `afterHide()`). `App.restack()` sets
+  `anchorX` / `anchorY`, the edge that stays put on a resize. A flyout that
+  animates its content inside the window sets `snapOnResize`.
 - **DockableWidget.qml** — shared taskbar-widget chrome with monitor-aware
   placement, fullscreen/lock polling and taskbar z-order management.
 

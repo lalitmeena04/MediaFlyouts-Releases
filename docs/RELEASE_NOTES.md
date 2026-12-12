@@ -1,5 +1,60 @@
 # MediaFlyouts Release Notes
 
+## Version 2.4.0 — One media flyout and muted browser playback (December 2026)
+
+MediaFlyouts 2.4.0 merges Now Playing and the media controls into one flyout
+that morphs between the two, and gives you more say over what makes it appear.
+With the browser extension, playback that is muted in the browser now shows up
+and can be controlled.
+
+### Media flyout
+
+- **One flyout.** Now Playing and the media controls share one window. When a
+  track changes on its own, it shows Now Playing in your chosen card or
+  compact pill style. Play, pause or a manual skip turns it into the controls,
+  and back again on the next automatic track change.
+- **Animated switch.** The card reshapes, the cover glides into place and the
+  controls fade in. With **Reduce motion** on, the switch is instant.
+- **New triggers.** Under **Flyouts → Media Flyout**, **Show controls on
+  play, pause or skip** (on by default) and **Show controls after seeking**
+  (off by default) decide what brings up the controls. Seeking no longer
+  shows the flyout unless you turn it on.
+- With **Always display** on, the pinned controls stay visible across track
+  changes.
+
+### Browser extension
+
+- **Muted playback.** Browsers do not tell Windows about playback that is
+  muted, so it used to be invisible. With the extension it now appears with
+  its title, artist and cover. Play/pause and the seekbar work on it; next
+  and previous work on sites that offer them to media keys.
+- Muted playback is one more source in the source switcher, and is shown by
+  itself when nothing else is playing. After you unmute, the browser's normal
+  media session takes over.
+- **Update the extension.** This needs version 1.2.0 of the extension. In
+  Chrome, Edge or Brave, open **Settings → Taskbar Widget**, click **Install
+  browser extension** again and reload the extension on the browser's
+  extensions page. In Firefox, update the add-on from its listing page; it
+  now needs Firefox 128 or later.
+
+### Updates
+
+- Store installs now offer an update only after the Microsoft Store reports
+  that the new package is available, so the prompt no longer appears before
+  the Store can deliver it.
+
+### Fixed
+
+- The last played track could stay on screen after its player app was closed.
+  The widget and flyout now clear when the player goes away.
+
+### Downloads
+
+See the [Releases page](https://github.com/lalitmeena04/MediaFlyouts-Releases/releases):
+`MediaFlyouts-2.4.0-setup.exe`, `MediaFlyouts-2.4.0-win64.zip`, and the
+unsigned Store package `MediaFlyouts-2.4.0.msix`. Install the signed MSIX from
+the Microsoft Store.
+
 ## Version 2.3.0 — Clearer updates and easier extension setup (November 2026)
 
 MediaFlyouts 2.3.0 shows the new version's release notes in the update dialog

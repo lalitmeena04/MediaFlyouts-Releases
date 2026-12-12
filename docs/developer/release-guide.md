@@ -34,11 +34,11 @@ The bump describes what `main` contains at tag time, so it goes last.
 
 ## 1. Pick the version
 
-Follow [Semantic Versioning](https://semver.org/). Read the `[Unreleased]`
-section of [`CHANGELOG.md`](../../CHANGELOG.md) and decide:
+Follow [Semantic Versioning](https://semver.org/). Review the merged changes
+since the previous release and decide:
 
-| Unreleased contains | Bump | Example |
-|---------------------|------|---------|
+| Merged changes contain | Bump | Example |
+|-----------------------|------|---------|
 | Only fixes (`### Fixed`), or packaging-only changes | **Patch** | `1.5.0 → 1.5.1` |
 | Any new feature (`### Added`) or user-visible behavior change | **Minor** | `1.5.0 → 1.6.0` |
 | Settings or data no longer load, or a feature is removed | **Major** | `1.5.0 → 2.0.0` |
@@ -55,7 +55,6 @@ Update all version-bearing files and the Store listing files in one commit.
 | [`VERSION.txt`](../../VERSION.txt) | The plain version, e.g. `1.6.0`. CMake, Inno Setup, `tools/release.ps1` and the release workflow all read this file. |
 | [`WHATS_NEW.md`](../../WHATS_NEW.md) | Rewrite for the release. First line `Version 1.6.0`, then a short `- ` bullet list in plain language. See [Write the release notes](#3-write-the-release-notes). |
 | [`packaging/msix/AppxManifest.xml`](../../packaging/msix/AppxManifest.xml) | `Version="1.6.0.0"` on the `<Identity>` element. Four parts, last part `0`. |
-| [`CHANGELOG.md`](../../CHANGELOG.md) | Rename `## [Unreleased]` to `## [1.6.0] — YYYY-MM-DD`. Add a new empty `## [Unreleased]` above it. Add a `[1.6.0]: …/releases/tag/v1.6.0` link at the bottom. |
 | [`docs/RELEASE_NOTES.md`](../RELEASE_NOTES.md) | Add a `## Version 1.6.0 — <title> (<Month Year>)` section at the top. See [Write the release notes](#3-write-the-release-notes). |
 | [`README.md`](../../README.md) | The status line: `` > **Status:** stable — `v1.6.0`. `` |
 | [`docs/README.md`](../README.md) | The Release Notes bullet: `version history (v1.6.0)`. |
@@ -70,6 +69,8 @@ git grep -n "1\.5\.0" -- ':!tests' ':!CHANGELOG.md' ':!docs/RELEASE_NOTES.md'
 
 Version strings inside `tests/` are sample data for the update checker and
 settings tests. They do not need to track the release.
+`CHANGELOG.md` is a compatibility pointer to `docs/RELEASE_NOTES.md`; do not
+add release text there.
 
 Files that do **not** need a manual edit:
 
@@ -90,11 +91,10 @@ release:
    Keep each translation aligned with the release highlights and within
    Partner Center's 1500-character limit. Update titles, descriptions, or
    feature bullets if the release makes the existing listing inaccurate.
-3. If the UI or screenshots changed, refresh the dashboard and showcase
+3. If the UI or showcase screenshots changed, refresh the localized showcase
    screenshots first:
 
    ```powershell
-   .\tools\store\capture-dashboard.ps1
    .\tools\store\make-screenshots.ps1
    ```
 
@@ -114,7 +114,7 @@ release:
 
 ## 3. Write the release notes
 
-Three documents describe each release. They have different readers.
+Two documents describe each release. They have different readers.
 
 **`WHATS_NEW.md`** is for the person who just updated. The app shows it once
 on the first launch after an update (and from **About → What's new**), and
@@ -126,10 +126,6 @@ field. Rules, enforced by `WhatsNewTest`:
   because the Store field shows markup literally. At most 1500 characters.
 - Three to five bullets, each one sentence or two, naming the setting that
   controls the feature. Skip internals and fixes nobody saw.
-
-**`CHANGELOG.md`** is for developers. Keep the Keep-a-Changelog layout:
-a one-paragraph summary, then `### Added`, `### Fixed`, `### Changed` as
-needed. Each bullet starts with a bold title. Say what changed and why.
 
 **`docs/RELEASE_NOTES.md`** is for end users. Its `## Version <ver>` section
 becomes the GitHub Release description. The workflow extracts everything from
@@ -216,7 +212,7 @@ The workflow does this on its own:
 
 - Builds a release configuration and runs the tests.
 - Produces `-setup.exe`, `-win64.zip` and the unsigned `.msix`.
-- Pushes the deployed app files, `CHANGELOG.md` and `LICENSE` to the
+- Pushes the deployed app files, documentation and `LICENSE` to the
   `MediaFlyouts-Releases` repository.
 - Creates the GitHub Release in `MediaFlyouts-Releases` with the three
   artifacts and the notes section.

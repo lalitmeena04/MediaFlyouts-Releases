@@ -37,7 +37,8 @@ visualizer. This document describes the features that ship in the app.
 
 ## Now Playing flyout
 
-- Pops when the track changes so it reflects the newly started track.
+- Shares one window with the media controls. Automatic track changes show Now
+  Playing; playback activity brings back the controls. Seek alerts are opt-in.
 - Two user-selectable styles: a "now playing" card or a compact "Now Playing:" pill.
 - Sizes itself to the track text; configurable stay duration.
 
@@ -70,6 +71,9 @@ visualizer. This document describes the features that ship in the app.
   "Play all" whenever every source is paused, and resumes them.
 - Optional browser extension that supplies a browser tab's website icon when
   its media session has no album art.
+- With the extension, playback that is muted in the browser is shown and can
+  be controlled too. Browsers give Windows no media session for it, so it
+  would otherwise be invisible. It appears as one more switchable source.
 
 ## Peripheral battery
 
@@ -203,8 +207,9 @@ visualizer. This document describes the features that ship in the app.
 ## Onboarding & updates
 - First-run onboarding wizard. Flyouts and the taskbar widget stay hidden, and
   the native volume OSD is left alone, until you finish it.
-- Update checker against the GitHub releases API, with an optional automatic
-  check and a tray notification when an update is available.
+- Update checker with an optional automatic check and tray notification.
+  Store installs prompt only when Microsoft Store reports the matching package
+  update as available.
 
 ## System integration
 

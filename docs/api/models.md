@@ -201,4 +201,7 @@ seeded without producing an alert burst.
 ## WinMediaProvider *(Windows)*
 
 Bridges the WinRT **System Media Transport Controls** to `TrackInfo`, feeding
-`NowPlaying`.
+`NowPlaying`. Metadata is read asynchronously, so a refresh can finish after
+its player closed or another session took over. Each refresh carries the
+`mf::SessionEpoch` value of the session hook it was started for, and a result
+from an older hook is dropped instead of bringing the old track back.
