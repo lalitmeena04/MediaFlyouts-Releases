@@ -58,7 +58,7 @@ Update all version-bearing files and the Store listing files in one commit.
 | [`docs/RELEASE_NOTES.md`](../RELEASE_NOTES.md) | Add a `## Version 1.6.0 — <title> (<Month Year>)` section at the top. See [Write the release notes](#3-write-the-release-notes). |
 | [`README.md`](../../README.md) | The status line: `` > **Status:** stable — `v1.6.0`. `` |
 | [`docs/README.md`](../README.md) | The Release Notes bullet: `version history (v1.6.0)`. |
-| [`tools/store/make_listing_csv.py`](../../tools/store/make_listing_csv.py) | Update the localized listing text for this release. At minimum, update `ReleaseNotes` in all eleven languages to match the release notes. |
+| [`tools/store/scripts/make_listing_csv.py`](../../tools/store/scripts/make_listing_csv.py) | Update the localized listing text for this release. At minimum, update `ReleaseNotes` in all eleven languages to match the release notes. |
 | [`tools/store/import/`](../../tools/store/import/) | Regenerate and commit the Partner Center import package for this release. |
 
 Find anything missed with:
@@ -87,7 +87,7 @@ release:
    Export listings**). Keep the export outside the repository; it is generator
    input, not a release file.
 2. Update `ReleaseNotes` in all eleven language entries in
-   [`tools/store/make_listing_csv.py`](../../tools/store/make_listing_csv.py).
+   [`tools/store/scripts/make_listing_csv.py`](../../tools/store/scripts/make_listing_csv.py).
    Keep each translation aligned with the release highlights and within
    Partner Center's 1500-character limit. Update titles, descriptions, or
    feature bullets if the release makes the existing listing inaccurate.
@@ -95,22 +95,45 @@ release:
    screenshots first:
 
    ```powershell
-   .\tools\store\make-screenshots.ps1
+   .\tools\store\scripts\make-screenshots.ps1
    ```
 
    Then use `--replace-screenshots` so the import replaces current images.
    Otherwise, run the generator normally:
 
    ```powershell
-   python tools\store\make_listing_csv.py <export>.csv
+   python tools\store\scripts\make_listing_csv.py <export>.csv
    # For changed screenshots:
-   python tools\store\make_listing_csv.py <export>.csv --replace-screenshots
+   python tools\store\scripts\make_listing_csv.py <export>.csv --replace-screenshots
    ```
 
 4. Review the generated language folders under `tools/store/import/` and
    commit them with the version and release-note changes. Upload each language
    folder separately in Partner Center to keep each import small. These
    checked-in packages are the fallback for the Partner Center listing.
+
+5. To include a trailer in each small language folder, generate all folders:
+
+   ```powershell
+   python tools\store\scripts\make_listing_csv.py <export>.csv --include-trailer --replace-screenshots
+   ```
+
+   Each CSV includes only its own language column, plus the exported default
+   column and all trailer rows. **Partner Center behavior for omitted
+   language columns is unverified.** Test two imports and confirm the first
+   language's trailer and listing remain intact before uploading the rest.
+   [Blank trailer cells can delete uploaded trailers](https://learn.microsoft.com/windows/apps/publish/publish-your-app/msix/import-and-export-store-listings).
+   Review the export for existing trailers and default values before import.
+   The [listing template](../../tools/store/templates/listing-template.csv)
+   retains all language columns for offline regeneration. It is not a current
+   Partner Center export or an upload-ready listing.
+
+   The [localized trailer folder](../../tools/store/import/trailers/) is the
+   source for the video and thumbnail files. To import all listings,
+   screenshots and trailers together instead, use a
+   fresh export and run `python tools\store\scripts\make_listing_csv.py <fresh-export>.csv --all-in-one`.
+   Upload the resulting `tools/store/import/all-listings/` folder once. It
+   includes all eleven languages and preserves other exported trailer slots.
 
 ## 3. Write the release notes
 
@@ -270,8 +293,8 @@ upload: a Store build that says `off (no cutover)` sells nothing.
    **Pricing** set the base currency to INR and the Default market group to
    ₹199 (nearest tier); Microsoft converts it to local tiers for the other
    markets. **Store listings**:
-   export, run `python tools\store\make_addon_listing_csv.py pro <export>.csv`
-   and upload `tools/store/addon-import/` (eleven languages, icon included).
+   export, run `python tools\store\scripts\make_addon_listing_csv.py pro <export>.csv`
+   and upload `tools/store/import/addon-import/` (eleven languages, icon included).
    Under **Pricing and availability → Visibility** restrict it (see *Test the
    add-on before cutover*), discoverability *Available for purchase from
    within the parent product only*, and publish. Copy its **Store ID** into

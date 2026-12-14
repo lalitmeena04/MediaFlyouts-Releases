@@ -84,10 +84,100 @@ The configure step prints `MediaFlyouts Pro gating: ...` so a release build
 without a cutover is visible in the log. A bad cutover string also reads as
 "off"; the app logs `pro config: ...` at startup. Debug builds accept
 `MEDIAFLYOUTS_ENTITLEMENT=free|trial|pro` in the environment to test the
-gated UI without a Store. Debug builds also honour
+gated UI without a Store. The run script exposes this with `-Entitlement`:
+
+```powershell
+.\mediaflyouts.ps1 build -Config debug
+# Store user with no Pro license and an expired trial: all Pro features locked.
+.\mediaflyouts.ps1 run -InstallSource store -Entitlement free
+# Other UI states:
+.\mediaflyouts.ps1 run -InstallSource store -Entitlement trial
+.\mediaflyouts.ps1 run -InstallSource store -Entitlement pro
+# Return to normal detection (no entitlement or install-source override).
+.\mediaflyouts.ps1 run
+```
+
+Simulation enables the Store paywall UI even when the debug build has no
+cutover configured. `free` reports zero trial days; `trial` simulates an active
+trial. Overrides take precedence over cached licenses and Store answers but
+are never written to the entitlement cache. The script restores its caller's
+environment after launching, including if launch fails. Settings are still
+your normal settings; the override does not rewrite feature preferences.
+The run command does not rebuild: use a debug executable, not an installed
+release binary. Release builds ignore entitlement overrides and log a warning.
+Simulating the install source does not give an unpackaged app a real Store
+package identity or working in-app purchases. Close other installed copies
+before testing; the script only stops the executable it is about to launch.
+
+Debug builds also honour
 `MEDIAFLYOUTS_SETTINGS_DIR=<folder>` to run on a scratch settings folder
 (the app then reads `<folder>\MediaFlyouts\MediaFlyouts.ini`); the Store
 screenshot script uses it.
+
+### Discord voice-channel widget
+
+The optional voice-channel widget connects to Discord desktop over its local
+RPC pipe. Builds leave the feature unavailable unless a Discord application
+client ID is configured. Enable **Public Client** on the application's OAuth2
+page and register an OAuth redirect URI. This allows PKCE authorization without
+an embedded client secret. Set both CMake cache variables before building:
+
+| Variable | Meaning |
+|---|---|
+| `MEDIAFLYOUTS_DISCORD_CLIENT_ID` | Discord application client ID |
+| `MEDIAFLYOUTS_DISCORD_REDIRECT_URI` | OAuth redirect URI registered with the application (defaults to `http://127.0.0.1`) |
+
+```powershell
+.\mediaflyouts.ps1 build -Config release -Define @(
+    "MEDIAFLYOUTS_DISCORD_CLIENT_ID=<client-id>",
+    "MEDIAFLYOUTS_DISCORD_REDIRECT_URI=http://127.0.0.1"
+)
+```
+
+Discord may restrict RPC authorization to approved applications and their
+testers. Users also need Discord desktop open and must authorize the `rpc` and
+`rpc.voice.read` scopes. The app checks the scopes returned by `AUTHENTICATE` and
+requests consent again when an existing authorization lacks voice-event access.
+It does not request `voice`, `identify`, `guilds`, `guilds.members.read`, or DM
+access: participant information comes from the selected channel's local RPC
+response, and the widget does not join calls or capture audio.
+**Enable voice controls** explicitly requests the optional `rpc.voice.write`
+scope. Without that grant, viewing still works. Controls use `SET_VOICE_SETTINGS`
+for self-mute and self-deafen, `SET_USER_VOICE_SETTINGS` for local participant mute, and
+`SELECT_VOICE_CHANNEL` with a null channel ID to leave. No control is sent as
+part of authorization. Replies and events confirm state; timed-out writes are
+not automatically retried. Unmute sends `mute: false` plus the current `deaf`
+value; undeafen sends `deaf: false` plus the current `mute` value. The combined
+action sends both false and requires both states to be on. Responses are checked
+against the requested fields; if Discord couples the states anyway, the app
+shows the actual result and reports the mismatch instead of retrying writes.
+Participant local mute is distinct from their
+self/server mute. Server-role moderation would need a separate server-installed
+bot/backend with permission enforcement (`MUTE_MEMBERS` and `DEAFEN_MEMBERS`);
+it is not exposed by these RPC commands.
+Permission upgrades open a fresh IPC session before `AUTHORIZE`. If an upgrade
+is rejected, another fresh session authenticates the saved read-only token.
+Expired grants are refreshed on reconnect as well as startup. Token requests
+have a 15-second transfer timeout. Transient refresh failures retain the saved
+grant and retry with delays from 5 seconds up to 5 minutes; only an OAuth
+`invalid_grant` response clears it.
+If Discord rejects an access token, the app attempts one refresh before
+requiring a manual reconnect. It keeps the grant if the refreshed token is also
+rejected.
+Authentication failures expose a **Reconnect** action instead of a channel-data
+error.
+The Discord Widget card is gated by the existing Pro taskbar-widget
+options entitlement. The app stores OAuth tokens in Windows Credential Manager
+and reads voice-channel participants over local RPC. A separate taskbar window
+shows their avatars and speaking rings, independently of the media widget.
+In Stack layout it participates in `WidgetStack`, sharing the same frame and
+page transitions as media and peripheral pages.
+The voice menu uses a dedicated window so it also works on Qt 6.7.
+Channel-scoped voice-state and speaking subscriptions are replaced when the
+selected channel changes. Avatars load from Discord's CDN; no audio is captured.
+The participant model owns the live member list. Join/leave events insert or
+remove individual rows; speaking events update only the affected row and role.
+See the [privacy policy](../PRIVACY.md).
 
 ### Browser integration extension
 
@@ -174,7 +264,13 @@ Set these CMake cache variables before building:
 The dashboard registers the host and opens the appropriate listing; the user
 must confirm installation in the browser. Empty Chromium IDs route the install
 action to manual setup. Validate native host registration separately for MSIX
-installations.
+installations. The Store package uses the restricted `unvirtualizedResources`
+capability so browsers can read native-host registry entries. On Windows 11 it
+excludes only those entries from registry virtualization; on Windows 10 all
+HKCU writes are unvirtualized. These entries persist after uninstall. The
+manifest path points to the host-visible package cache. Store approval and an
+installed MSIX browser-connection test are required before release. After an
+update, run the browser setup again to refresh the registration.
 
 ### Donation details
 

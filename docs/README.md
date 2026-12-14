@@ -29,7 +29,7 @@ taskbar widgets for Windows, built with Qt 6 / C++ / QML.
 - **[Packaging](../packaging/README.md)** — installer / Store MSIX / release inputs
 
 ### Releases
-- **[Release Notes](RELEASE_NOTES.md)** — version history (v2.4.0)
+- **[Release Notes](RELEASE_NOTES.md)** — version history (v2.5.0)
 
 ## 🚀 Quick start
 

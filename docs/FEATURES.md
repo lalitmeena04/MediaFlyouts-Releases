@@ -75,6 +75,17 @@ visualizer. This document describes the features that ship in the app.
   be controlled too. Browsers give Windows no media session for it, so it
   would otherwise be invisible. It appears as one more switchable source.
 
+### Discord voice controls (Pro)
+
+- Click your own avatar or the channel to mute, deafen or leave the call.
+- **Unmute microphone** requests unmute while keeping the current deafen state.
+- **Undeafen myself** keeps the current microphone mute state.
+- **Unmute & undeafen** clears both in one request. It is enabled only when both
+  are on and voice controls are authorized.
+- Other participants' menus offer local mute, not your self controls or server
+  moderation. Discord-confirmed state is displayed; a warning appears if the
+  client does not keep the requested mute/deafen combination.
+
 ## Peripheral battery
 
 - Battery level for wireless peripherals, read over several transports:

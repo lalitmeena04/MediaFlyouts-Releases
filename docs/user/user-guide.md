@@ -149,9 +149,49 @@ center-aligned, right if it is left-aligned. You can:
   optional browser extension installed, it also pauses media in all audible
   browser tabs. With **Play all after pausing** on, the same button resumes
   media sessions once everything is paused;
-- pick a **Widget layout** — **Side by side** keeps the media and peripheral
+- pick a **Widget layout** — **Side by side** keeps the media, Discord and peripheral
   widgets next to each other, **Stack** puts them in one slot and lets you
-  scroll between the media page and the 2.4 GHz, Bluetooth and wired pages;
+  scroll between media, Discord, and peripherals.
+  In Stack mode, **Peripheral pages** defaults to **One row**, with all connection
+  types together on a single page. Choose **Separate pages** to page through
+  2.4 GHz, Bluetooth and wired devices individually. This preference is saved
+  and does not change Side by side mode.
+  Only available pages are included. On the Discord page, scroll vertically to
+  change pages; drag or scroll horizontally to browse avatars in larger calls;
+- configure the separate **Discord Widget** card (Pro). Discord desktop must
+  be running; the first connection asks you to authorize MediaFlyouts. Its own
+  taskbar widget shows the active channel and each participant's avatar, sorted
+  alphabetically by displayed name, ignoring case. The order updates on joins
+  and nickname changes, not when someone speaks. Avatars have green speaking
+  rings and mute/deafen badges. Hover for names and scroll the
+  avatar strip in larger calls. It works with the media widget turned off and
+  joins the shared slot in Stack layout. Leaving the channel removes its page;
+- approve **local Discord client access** and **read-only voice events** when
+  prompted. Existing authorizations may ask again to add voice-event access.
+  The widget does not request access to messages or permission to join calls;
+- click the channel or an avatar to open its voice menu. **Enable voice controls**
+  requests the optional `rpc.voice.write` permission; declining keeps the widget
+  read-only. Your own avatar and the channel menu offer **Mute/Unmute microphone**,
+  **Deafen/Undeafen myself**, and **Leave voice channel**. Another participant's
+  menu offers **Mute/Unmute for me**, without your self controls. Local mute affects only what you
+  hear. It cannot undo their self-mute or a moderator's server mute. Server-role
+  mute/deafen moderation is not available through this local integration; use
+  Discord for those actions. **Unmute microphone** preserves the deafen setting,
+  and **Undeafen myself** preserves microphone mute. **Unmute & undeafen** clears
+  both in one action and is enabled only when both are on. The widget shows
+  Discord-confirmed state and warns if Discord does not keep the requested
+  combination.
+  Discord allows only one RPC app to modify voice settings at a
+  time and may restore earlier settings when that app disconnects;
+- for keyboard access, open the Discord Widget settings and choose **Open voice
+  controls**. Use the Participants submenu to open another user's controls;
+- the Discord card distinguishes the connection state from voice-control errors.
+  When the widget is off, connection controls are hidden; **Forget Discord
+  authorization** remains available.
+  **Read-only** means channel viewing works without control permission. Use
+  **Reconnect** if authentication fails; you do not need to forget authorization
+  just to retry the connection. Temporary token-refresh failures keep your
+  authorization and retry automatically when the connection recovers;
 - choose **Compact**, **Standard** or **Large** widget sizing;
 - assign global **Keyboard shortcuts** for play/pause, next track, mute,
   opening the media flyout, showing or hiding the media or peripheral widget,

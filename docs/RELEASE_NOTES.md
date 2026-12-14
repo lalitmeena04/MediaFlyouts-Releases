@@ -1,5 +1,36 @@
 # MediaFlyouts Release Notes
 
+## Version 2.5.0 — Discord voice and clearer browser media (December 2026)
+
+MediaFlyouts 2.5.0 adds a Discord voice widget to the taskbar and makes browser
+media easier to identify. It also updates browser connection setup for Store
+installs.
+
+### Discord voice widget
+
+- **See your channel.** Under **Taskbar Widget → Discord Widget**, connect the
+  Discord desktop app to show your active voice channel and participants.
+  Avatars show speaking, mute and deafen states. The widget is a Pro feature.
+- **Optional voice controls.** Enable voice controls to mute or deafen yourself,
+  leave the channel, or mute another participant for yourself. Without this
+  permission, the widget remains read-only.
+- Place the Discord widget beside the other widgets or use **Stack** to share
+  one taskbar slot. It can also work while the media widget is off.
+
+### Browser media
+
+- With the updated browser extension, the media widget can show a website name
+  instead of only the browser name.
+- Store installs register the browser connection where browsers can find it.
+  After updating, run **Install browser extension** again for each browser.
+
+### Downloads
+
+See the [Releases page](https://github.com/lalitmeena04/MediaFlyouts-Releases/releases):
+`MediaFlyouts-2.5.0-setup.exe`, `MediaFlyouts-2.5.0-win64.zip`, and the
+unsigned Store package `MediaFlyouts-2.5.0.msix`. Install the signed MSIX from
+the Microsoft Store.
+
 ## Version 2.4.0 — One media flyout and muted browser playback (December 2026)
 
 MediaFlyouts 2.4.0 merges Now Playing and the media controls into one flyout

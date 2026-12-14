@@ -1,6 +1,6 @@
 # MediaFlyouts Privacy Policy
 
-**Effective date:** 11 November 2026
+**Effective date:** 12 December 2026
 **Applies to:** MediaFlyouts / "Media Flyouts" for Windows, all distribution
 channels (Microsoft Store, installer, portable ZIP).
 
@@ -23,7 +23,8 @@ is processed locally and is not sent to the developer.
 | Information | Why it is read | Where it goes |
 |---|---|---|
 | Now-playing metadata (track title, artist, album, album art, playback state) from the Windows System Media Transport Controls | Media and Now Playing flyouts, taskbar widget | Memory only; discarded when the track changes or the app exits |
-| Optional browser extension: the title and favicon of one audible, remembered, or active tab, and the number of audible tabs | Fallback image when a browser session has no album art | Sent locally to MediaFlyouts through a native messaging host; not saved or sent to the developer. The extension reads the favicon URL to fetch the icon as described in section 3 |
+| Optional Discord voice channel and server names, participant names, avatar hashes, mute/deafen and speaking state from Discord desktop RPC | Separate Discord taskbar widget | Read over local Discord IPC and kept in memory only; not sent to the developer. No voice audio is captured |
+| Optional browser extension: the title, site hostname and favicon of one audible, remembered, or active tab, and the number of audible tabs | Identify the site for the player label and provide a fallback image when a browser session has no album art | Only the hostname is sent, not the full URL. This information is sent locally to MediaFlyouts through a native messaging host; it is not saved or sent to the developer. The extension reads the favicon URL to fetch the icon as described in section 3 |
 | Optional browser extension: audio and video elements in audible tabs | Pause all browser tabs when you use MediaFlyouts' Pause all control | The extension runs a pause command in audible tabs only after you press Pause all. It does not read page text or collect page content. |
 | Optional browser extension: whether a page's audio or video element is playing and muted, and for that element the title, artist, album and cover image the page declares for media keys, its position and its length | Show and control playback that is muted in the browser. Browsers give Windows no media session for muted playback | A script in each web page watches its audio and video elements and reports their state to the extension inside the browser. It does not read page text. Only one muted playback at a time is sent on, locally, to MediaFlyouts through the native messaging host. Nothing is sent to MediaFlyouts for audible playback. Kept in memory only; not saved or sent to the developer. |
 | Master and per-application volume, mute state, running audio app names and icons | Volume flyout and per-app mixer | Memory only |
@@ -47,7 +48,9 @@ is processed locally and is not sent to the developer.
   the app also attempts to register the extension ID and official store update
   URL in that browser's system-wide external-install registry key. If Windows
   denies access, the app opens the store page for a normal install. These
-  entries contain no browsing data.
+  entries contain no browsing data. The per-user native-host entries remain
+  after the Store app is uninstalled. On Windows 10, Store app writes to the
+  user registry are also not removed automatically on uninstall.
 - **Pro entitlement cache** (Store version) — a small file
   (`Entitlement.dat`, next to the settings file) remembers the last answer the
   Store gave: your tier (free, trial or Pro), the trial end date and the last
@@ -55,6 +58,18 @@ is processed locally and is not sent to the developer.
   is encrypted with Windows Data Protection for your Windows account, holds no
   account identifiers or payment data, and is not included in settings export
   or error reports. Deleting it is harmless; the app asks the Store again.
+- **Discord authorization** — when you enable the Discord voice-channel widget,
+  Discord asks you to authorize MediaFlyouts for the `rpc` and `rpc.voice.read`
+  scopes (local client access and read-only voice events). Choosing **Enable voice
+  controls** additionally requests `rpc.voice.write`. Only your explicit actions
+  send local RPC commands to mute/unmute your microphone, deafen/undeafen yourself, locally mute/unmute
+  another participant, or leave a voice channel. No server moderation or voice
+  audio capture is performed. OAuth access
+  and refresh tokens are stored in Windows Credential Manager for your Windows
+  account. The app uses them only to connect to the local Discord desktop RPC;
+  they are not included in settings exports or error reports. Use **Forget
+  Discord authorization** in the dashboard to remove them, or revoke access in
+  Discord's authorized apps settings.
 - **Logs** — the app writes a diagnostic log under its local data folder
   (`%LOCALAPPDATA%\MediaFlyouts\MediaFlyouts\logs\`). It records app events:
   start and exit, which subsystems came up or failed (audio, media session,
@@ -88,7 +103,8 @@ is processed locally and is not sent to the developer.
   before posting. Once posted, it is public under GitHub's policies.
 
 Apart from error reports and the browser registry entry described above,
-nothing is written outside your user profile. Nothing is uploaded.
+nothing is written outside your user profile. The app makes only the network
+requests described in §3.
 
 ## 3. Network access
 
@@ -143,6 +159,20 @@ the situations described here:
   request omits credentials and can expose your IP address to that server. The
   image is scaled down in the browser and sent locally to MediaFlyouts. The
   URL is not sent to MediaFlyouts or the developer.
+- **Discord authorization** — if you enable the Discord voice-channel widget,
+  Discord desktop handles authorization over its local RPC connection. During
+  initial authorization and token refresh, MediaFlyouts sends its OAuth client
+  ID and redirect URI, plus the authorization code and PKCE verifier or the
+  refresh token, to
+  `https://discord.com/api/oauth2/token` over HTTPS. Discord receives the
+  usual connection information, including your IP address. The app does not
+  send your channel name to Discord or to MediaFlyouts' developer.
+- **Discord avatars** — while the Discord widget is enabled and you are in a
+  voice channel, participant avatars are loaded from `https://cdn.discordapp.com`
+  over HTTPS. These requests include the participant's user ID and avatar hash
+  (or a default avatar index), and expose the usual connection information,
+  including your IP address, to Discord. No OAuth token is sent with avatar
+  requests. Participant names and speaking activity stay local.
 
 Links in the tray menu or dashboard (Repository, Open new issue, release page,
 the donation page on the **Support** page) open in your default browser; those

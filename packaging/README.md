@@ -160,7 +160,7 @@ ships only the installer and ZIPs.
 
 The listing (description, features, what's new, search terms) is
 kept in all eleven languages in
-[`tools/store/make_listing_csv.py`](../tools/store/make_listing_csv.py).
+[`tools/store/scripts/make_listing_csv.py`](../tools/store/scripts/make_listing_csv.py).
 It turns a Partner Center **Export listings** CSV into one folder per language
 under `tools/store/import/`. Each folder contains a CSV, the IDs kept from the
 export, and only that language's screenshot files. Upload one language folder
@@ -193,14 +193,25 @@ but not cleared by an import. A poster's caption is its headline; the
 dashboard caption is `DashboardCaption` in the script. The script checks the
 Partner Center length limits first and writes nothing when one is exceeded.
 
-[`tools/store/capture-dashboard.ps1`](../tools/store/capture-dashboard.ps1)
+To include localized trailers in small language folders, run
+`python tools\store\scripts\make_listing_csv.py <export>.csv --include-trailer --replace-screenshots`.
+Each CSV omits other language columns. Partner Center behavior for omitted
+columns is unverified: test two imports and confirm both listings retain
+their trailers before uploading the rest.
+
+Store scripts live in `tools/store/scripts/`, their tests in `tools/store/tests/`,
+generated imports in `tools/store/import/`, and screenshots in
+`tools/store/screenshots/`. Dashboard captures are kept in the `dashboard/`
+subfolder; showcase posters use `showcase/`.
+
+[`tools/store/scripts/capture-dashboard.ps1`](../tools/store/scripts/capture-dashboard.ps1)
 produces the dashboard captures from a debug build at the Store's 1366×768
 desktop minimum; it runs the app on a scratch settings folder through the
 debug-only `MEDIAFLYOUTS_SETTINGS_DIR` variable. It shows the app on the
 desktop and captures the Home page as it is, with your connected peripherals
 and anything that is playing. Run it again when the dashboard changed.
 
-[`tools/store/make-screenshots.ps1`](../tools/store/make-screenshots.ps1)
+[`tools/store/scripts/make-screenshots.ps1`](../tools/store/scripts/make-screenshots.ps1)
 renders the marketing posters: enlarged flyouts and widgets on a backdrop,
 each with a headline. It builds the `MediaFlyoutsShowcase` tool
 (`-DMEDIAFLYOUTS_BUILD_SHOWCASE=ON`, off by default and never shipped) and
@@ -208,8 +219,10 @@ writes eight 2560×1440 PNGs per language to
 `tools/store/screenshots/showcase/<code>/`, about 56 MB in total. The tool
 loads the real QML views with demo data and grabs them offscreen, so nothing
 appears on the desktop and your own settings are not read. Track names,
-covers, app names and device names are invented; the backdrop and the
-taskbar strip are drawn by the tool. The flyouts use the app's own
+covers, app names and device names are invented. The taskbar poster shows
+the music widget and a Discord voice channel with fictional participants;
+no Discord connection is needed. The tool draws the backdrop and taskbar
+strip. The flyouts use the app's own
 translations, so text the app does not translate stays English in every
 poster. What to edit, under `tools/store/showcase/`:
 
@@ -230,10 +243,10 @@ option is on; it renders English and Arabic to stay short.
 
 Add-on listings (Title, 200-character Description, 300×300 icon) follow the
 same path with
-[`tools/store/make_addon_listing_csv.py`](../tools/store/make_addon_listing_csv.py):
+[`tools/store/scripts/make_addon_listing_csv.py`](../tools/store/scripts/make_addon_listing_csv.py):
 export from the add-on's submission page, run
-`python tools\store\make_addon_listing_csv.py pro <export>.csv`, and upload
-`tools/store/addon-import/`. A fresh add-on exports only the `default`
+`python tools\store\scripts\make_addon_listing_csv.py pro <export>.csv`, and upload
+`tools/store/import/addon-import/`. A fresh add-on exports only the `default`
 column; the script appends one column per language and the import creates
 those listings.
 

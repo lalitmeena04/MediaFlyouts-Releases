@@ -6,7 +6,7 @@ lock-key, now-playing, peripheral-battery and charger flyouts, a per-app volume
 mixer, and a taskbar widget stack with a now-playing readout, battery rings and
 a live audio visualizer.
 
-> **Status:** stable — `v2.4.0`. Windows 10/11 (x64).
+> **Status:** stable — `v2.5.0`. Windows 10/11 (x64).
 
 ## Highlights
 
@@ -20,6 +20,8 @@ a live audio visualizer.
   "Pause all" button and a multi-style **audio visualizer** (bars, radial,
   waveform, beat-driven particles), plus a **peripheral battery widget**; side
   by side or stacked in one scrollable slot.
+- **Discord voice widget** — show your voice channel and participants, with
+  optional voice controls.
 - **Peripheral battery monitoring** over Bluetooth Classic / LE, Google Fast
   Pair, DualSense, Razer and Logitech (Unifying / Bolt / Lightspeed) plus wired
   USB, with connect / disconnect / low-battery flyouts and a **charger flyout**.

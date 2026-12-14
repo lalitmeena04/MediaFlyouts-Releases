@@ -74,6 +74,20 @@ function cacheImage(key, data) {
     return data;
 }
 
+function getSiteHost(tab) {
+    if(!tab || typeof tab.url !== "string")
+        return "";
+    try {
+        const url = new URL(tab.url);
+        if(url.protocol !== "http:" && url.protocol !== "https:")
+            return "";
+        return url.hostname.replace(/^www\./i, "").slice(0, 253);
+    } catch(error) {
+        console.warn("MediaFlyouts could not read the browser tab host", error);
+        return "";
+    }
+}
+
 function toBase64(bytes) {
     let binary = "";
     for(let offset = 0; offset < bytes.length; offset += 8192)
@@ -265,7 +279,7 @@ async function updateArtwork() {
         connectHost();
         if(port) {
             const message = { browser, title: tab ? (tab.title || "").slice(0, 2048) : "",
-                              audibleCount: tabs.length, icon };
+                              siteHost: getSiteHost(tab), audibleCount: tabs.length, icon };
             if(media) {
                 message.media = media;
                 if(JSON.stringify(message).length > maxMessageChars)
